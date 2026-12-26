@@ -1,32 +1,47 @@
-
 class Solution {
 public:
     vector<vector<int>> generateMatrix(int n) {
-        vector<vector<int>> a(n, vector<int>(n));
 
-        int top = 0, bottom = n-1;
-        int left = 0, right = n-1;
-        int k = 1;
+        vector<vector<int>> ans(n, vector<int>(n, 0));
 
-        while(k <= n*n) {
+        int top = 0;
+        int bottom = n - 1;
+        int left = 0;
+        int right = n - 1;
 
-            for(int i = left; i <= right && k <= n*n; i++)
-                a[top][i] = k++;
+        int count = 1;
+
+        while (top <= bottom && left <= right) {
+
+            // Left to right
+            for (int i = left; i <= right; i++) {
+                ans[top][i] = count++;
+            }
             top++;
 
-            for(int i = top; i <= bottom && k <= n*n; i++)
-                a[i][right] = k++;
+            // Top to bottom
+            for (int i = top; i <= bottom; i++) {
+                ans[i][right] = count++;
+            }
             right--;
 
-            for(int i = right; i >= left && k <= n*n; i--)
-                a[bottom][i] = k++;
-            bottom--;
+            // Right to left
+            if (top <= bottom) {
+                for (int i = right; i >= left; i--) {
+                    ans[bottom][i] = count++;
+                }
+                bottom--;
+            }
 
-            for(int i = bottom; i >= top && k <= n*n; i--)
-                a[i][left] = k++;
-            left++;
+            // Bottom to top
+            if (left <= right) {
+                for (int i = bottom; i >= top; i--) {
+                    ans[i][left] = count++;
+                }
+                left++;
+            }
         }
 
-        return a;
+        return ans;
     }
 };
