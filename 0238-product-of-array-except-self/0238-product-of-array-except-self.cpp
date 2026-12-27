@@ -1,24 +1,23 @@
 class Solution {
 public:
     vector<int> productExceptSelf(vector<int>& nums) {
-
         int n = nums.size();
-        vector<int> ans(n,1);
+        vector<int> ans(n, 1);
 
-        int leftProduct = 1;
+        int product = 1;
 
-        // Store left products
-        for(int i=0;i<n;i++){
-            ans[i] = leftProduct;
-            leftProduct *= nums[i];
+        // Left multiplication
+        for (int i = 0; i < n; i++) {
+            ans[i] = product;
+            product *= nums[i];
         }
 
-        int rightProduct = 1;
+        product = 1;
 
-        // Multiply with right products
-        for(int i=n-1;i>=0;i--){
-            ans[i] *= rightProduct;
-            rightProduct *= nums[i];
+        // Right multiplication
+        for (int i = n - 1; i >= 0; i--) {
+            ans[i] *= product;
+            product *= nums[i];
         }
 
         return ans;
