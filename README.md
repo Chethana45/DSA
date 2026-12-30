@@ -12,8 +12,8 @@ The main goal is not just to solve problems, but to understand the patterns behi
 
 I use this repository to keep track of my continuous DSA practice.
 
-- 🧩 **70+ problems solved**
-- 🔥 **50+ day LeetCode streak**
+- 🧩 **500+ problems solved**
+- 🔥 **200+ day LeetCode streak**
 - 💻 Primarily solving problems in **C++**
 - 📚 Practicing Easy, Medium and Hard problems
 - 🧠 Learning and applying different DSA patterns
