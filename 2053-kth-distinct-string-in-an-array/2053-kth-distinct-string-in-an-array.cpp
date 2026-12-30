@@ -2,20 +2,22 @@
 class Solution {
 public:
     string kthDistinct(vector<string>& arr, int k) {
-        unordered_map<string, int> freq;
 
-        // Count frequency
-        for (string s : arr) {
-            freq[s]++;
-        }
+        for (int i = 0; i < arr.size(); i++) {
 
-        // Find kth distinct string
-        for (string s : arr) {
-            if (freq[s] == 1) {
+            int count = 0;
+
+            for (int j = 0; j < arr.size(); j++) {
+                if (arr[i] == arr[j]) {
+                    count++;
+                }
+            }
+
+            if (count == 1) {
                 k--;
 
                 if (k == 0) {
-                    return s;
+                    return arr[i];
                 }
             }
         }
